@@ -1,0 +1,13 @@
+import{n as e}from"./rolldown-runtime-CbXtAM7H.js";import{c as t,l as n}from"./vendor-motion-CtuCByoi.js";var r=e(n(),1),i=t(),a=()=>{let[e,t]=(0,r.useState)([{type:`output`,content:`Cosmos OS Terminal [Version 1.0.0]`},{type:`output`,content:`Type "help" to see available commands.`}]),[n,a]=(0,r.useState)(``),o=(0,r.useRef)(null);(0,r.useEffect)(()=>{o.current?.scrollIntoView({behavior:`smooth`})},[e]);let s=e=>{let n=e.trim();if(!n)return;let r=``,i=n.toLowerCase().split(` `);switch(i[0]){case`help`:r=`Available commands: help, clear, about, whoami, version, projects, skills, neofetch
+Quest IT: quest it tech, quest it content, quest it design, quest it events`;break;case`clear`:t([]);return;case`about`:r=`Cosmos OS is a browser-based desktop operating system mockup built with React.`;break;case`whoami`:r=`guest`;break;case`version`:r=`Cosmos OS v1.0.0 (Web)`;break;case`projects`:r=`- Cosmos OS
+- Project 2
+- Project 3`;break;case`skills`:r=`React, TypeScript, Tailwind CSS, Framer Motion, Zustand`;break;case`neofetch`:r=`
+       .           user@cosmos
+      / \\          -----------
+     /   \\         OS: Cosmos OS
+    /_____\\        Host: Browser
+                   Kernel: Web
+                   Uptime: 0 mins
+                   Shell: Cosmos Term
+                   WM: CosmosWM
+`;break;case`quest`:r=i[1]===`it`?i[2]===`tech`?`Quest IT Tech Team: ...`:i[2]===`content`?`Quest IT Content Team: ...`:i[2]===`design`?`Quest IT Design Team: ...`:i[2]===`events`?`Quest IT Events Team: ...`:`Unknown quest it command. Try tech, content, design, events.`:`Unknown command. Type "help".`;break;default:r=`Command not found: ${i[0]}`}t(e=>[...e,{type:`input`,content:n},{type:`output`,content:r}])};return(0,i.jsxs)(`div`,{className:`flex flex-col h-full bg-black/90 text-[#0f0] p-4 font-mono text-sm overflow-auto`,children:[e.map((e,t)=>(0,i.jsx)(`div`,{className:`mb-1 whitespace-pre-wrap`,children:e.type===`input`?(0,i.jsxs)(`span`,{children:[(0,i.jsx)(`span`,{className:`text-blue-400`,children:`user@cosmos`}),`:`,(0,i.jsx)(`span`,{className:`text-blue-200`,children:`~`}),`$ `,e.content]}):(0,i.jsx)(`span`,{children:e.content})},t)),(0,i.jsxs)(`form`,{onSubmit:e=>{e.preventDefault(),s(n),a(``)},className:`flex`,children:[(0,i.jsxs)(`span`,{className:`mr-2`,children:[(0,i.jsx)(`span`,{className:`text-blue-400`,children:`user@cosmos`}),`:`,(0,i.jsx)(`span`,{className:`text-blue-200`,children:`~`}),`$`]}),(0,i.jsx)(`input`,{autoFocus:!0,type:`text`,value:n,onChange:e=>a(e.target.value),className:`flex-1 bg-transparent border-none outline-none text-[#0f0] caret-[#0f0]`})]}),(0,i.jsx)(`div`,{ref:o})]})};export{a as Terminal};

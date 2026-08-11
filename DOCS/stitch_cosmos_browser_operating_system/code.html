@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Cosmos OS</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&amp;family=Inter:wght@100..900&amp;family=JetBrains+Mono:wght@100..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-background": "#dae2fd",
+                        "surface-container": "#171f33",
+                        "secondary-fixed-dim": "#4cd7f6",
+                        "inverse-surface": "#dae2fd",
+                        "tertiary-fixed-dim": "#ddb7ff",
+                        "inverse-on-surface": "#283044",
+                        "surface": "#0b1326",
+                        "on-primary": "#1000a9",
+                        "error-container": "#93000a",
+                        "secondary-container": "#03b5d3",
+                        "surface-bright": "#31394d",
+                        "surface-container-high": "#222a3d",
+                        "surface-dim": "#0b1326",
+                        "on-secondary-fixed": "#001f26",
+                        "on-error": "#690005",
+                        "surface-tint": "#c0c1ff",
+                        "inverse-primary": "#494bd6",
+                        "on-secondary": "#003640",
+                        "on-secondary-fixed-variant": "#004e5c",
+                        "tertiary": "#ddb7ff",
+                        "background": "#0b1326",
+                        "on-error-container": "#ffdad6",
+                        "on-primary-container": "#0d0096",
+                        "on-surface": "#dae2fd",
+                        "surface-container-lowest": "#060e20",
+                        "tertiary-fixed": "#f0dbff",
+                        "secondary": "#4cd7f6",
+                        "surface-container-low": "#131b2e",
+                        "tertiary-container": "#b76dff",
+                        "on-tertiary-fixed-variant": "#6900b3",
+                        "outline-variant": "#464554",
+                        "on-primary-fixed": "#07006c",
+                        "on-tertiary-container": "#400071",
+                        "on-primary-fixed-variant": "#2f2ebe",
+                        "on-tertiary-fixed": "#2c0051",
+                        "on-surface-variant": "#c7c4d7",
+                        "primary": "#c0c1ff",
+                        "secondary-fixed": "#acedff",
+                        "error": "#ffb4ab",
+                        "surface-container-highest": "#2d3449",
+                        "primary-fixed": "#e1e0ff",
+                        "primary-fixed-dim": "#c0c1ff",
+                        "on-tertiary": "#490080",
+                        "outline": "#908fa0",
+                        "surface-variant": "#2d3449",
+                        "primary-container": "#8083ff",
+                        "on-secondary-container": "#00424e"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "20px",
+                        "unit": "4px",
+                        "xl": "48px",
+                        "md": "16px",
+                        "sm": "8px",
+                        "lg": "24px",
+                        "window-padding": "32px",
+                        "xs": "4px"
+                    },
+                    "fontFamily": {
+                        "display-lg-mobile": ["Geist"],
+                        "headline-md": ["Geist"],
+                        "label-mono": ["JetBrains Mono"],
+                        "display-lg": ["Geist"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "label-mono": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .inner-glow {
+            box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.1);
+        }
+        .window-shadow {
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5), 0 0 40px rgba(76, 215, 246, 0.1);
+        }
+        .desktop-icon-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, 80px);
+            grid-auto-rows: 100px;
+            gap: 16px;
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md h-screen w-screen overflow-hidden selection:bg-secondary/30 selection:text-secondary-fixed">
+<!-- Background Layer -->
+<div class="absolute inset-0 z-0">
+
+</div>
+<!-- System Desktop Layer -->
+<main class="relative z-10 w-full h-full flex flex-col pt-8 pb-32 px-4 safe-area">
+<!-- Desktop Icons -->
+<div class="desktop-icon-grid absolute top-12 left-4 z-20">
+<!-- Icon 1 -->
+<button class="flex flex-col items-center justify-start gap-2 p-2 rounded-lg hover:bg-white/10 transition-colors group">
+<span class="material-symbols-outlined text-4xl text-on-surface-variant group-hover:text-primary transition-colors" data-weight="fill" style="font-variation-settings: 'FILL' 1;">hard_drive</span>
+<span class="font-label-mono text-label-mono text-on-surface text-center drop-shadow-md">Macintosh HD</span>
+</button>
+<!-- Icon 2 -->
+<button class="flex flex-col items-center justify-start gap-2 p-2 rounded-lg hover:bg-white/10 transition-colors group">
+<span class="material-symbols-outlined text-4xl text-on-surface-variant group-hover:text-secondary transition-colors" data-weight="fill" style="font-variation-settings: 'FILL' 1;">folder</span>
+<span class="font-label-mono text-label-mono text-on-surface text-center drop-shadow-md">Projects</span>
+</button>
+<!-- Icon 3 -->
+<button class="flex flex-col items-center justify-start gap-2 p-2 rounded-lg hover:bg-white/10 transition-colors group">
+<span class="material-symbols-outlined text-4xl text-on-surface-variant group-hover:text-tertiary transition-colors" data-weight="fill" style="font-variation-settings: 'FILL' 1;">description</span>
+<span class="font-label-mono text-label-mono text-on-surface text-center drop-shadow-md">Docs</span>
+</button>
+</div>
+<!-- Floating Window Area -->
+<div class="flex-1 flex items-center justify-center z-30 pointer-events-none">
+<!-- Window Container (Terminal) -->
+<div class="w-full max-w-2xl bg-surface/40 backdrop-blur-xl rounded-xl border border-white/10 inner-glow window-shadow flex flex-col pointer-events-auto animate-float">
+<!-- Window Header / Title Bar -->
+<div class="h-10 bg-surface-container/60 backdrop-blur-md rounded-t-xl border-b border-white/5 flex items-center justify-between px-4">
+<!-- Traffic Lights -->
+<div class="flex gap-2 items-center">
+<button class="w-3 h-3 rounded-full bg-error border border-error-container hover:brightness-110 transition-all"></button>
+<button class="w-3 h-3 rounded-full bg-yellow-400 border border-yellow-600 hover:brightness-110 transition-all"></button>
+<button class="w-3 h-3 rounded-full bg-green-400 border border-green-600 hover:brightness-110 transition-all"></button>
+</div>
+<!-- Window Title -->
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-sm">terminal</span>
+<span class="font-label-mono text-label-mono font-bold">bash — 80x24</span>
+</div>
+<!-- Spacer for symmetry -->
+<div class="w-[52px]"></div>
+</div>
+<!-- Window Content -->
+<div class="p-6 font-label-mono text-label-mono text-on-surface-variant h-80 overflow-y-auto custom-scrollbar">
+<div class="flex flex-col gap-2">
+<p class="text-secondary opacity-70">Last login: Wed Oct 25 10:45:12 on console</p>
+<p><span class="text-secondary font-bold">user@Cosmos-MacBook-Pro</span> <span class="text-primary">~ %</span> fetch-system-data</p>
+<p class="text-tertiary-fixed-dim">Initializing quantum uplink...</p>
+<p class="text-tertiary-fixed-dim">Bypassing security protocols [OK]</p>
+<p class="text-tertiary-fixed-dim">Loading cosmos_core.dll [OK]</p>
+<br/>
+<p>System Status: <span class="text-green-400">Online</span></p>
+<p>CPU Load: 12% | RAM: 14.2GB / 64GB</p>
+<p>Active Connections: 3 (Encrypted)</p>
+<br/>
+<p><span class="text-secondary font-bold">user@Cosmos-MacBook-Pro</span> <span class="text-primary">~ %</span> <span class="animate-pulse">_</span></p>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- TopNavBar Component (Shared) -->
+<nav class="flex justify-between items-center w-full px-4 fixed top-0 z-[100] bg-surface/50 backdrop-blur-md border-b border-white/10 shadow-sm h-8">
+<!-- Brand / Left Side -->
+<div class="flex items-center gap-4 h-full">
+<span class="font-display-lg text-label-mono font-bold text-on-surface tracking-wide">Cosmos</span>
+<!-- Navigation Links -->
+<div class="hidden md:flex items-center h-full space-x-1">
+<button class="px-3 h-full flex items-center font-label-mono text-label-mono text-secondary font-bold hover:bg-white/10 transition-colors scale-95 duration-150 rounded-sm">File</button>
+<button class="px-3 h-full flex items-center font-label-mono text-label-mono text-on-surface-variant hover:bg-white/10 transition-colors scale-95 duration-150 rounded-sm">Edit</button>
+<button class="px-3 h-full flex items-center font-label-mono text-label-mono text-on-surface-variant hover:bg-white/10 transition-colors scale-95 duration-150 rounded-sm">View</button>
+<button class="px-3 h-full flex items-center font-label-mono text-label-mono text-on-surface-variant hover:bg-white/10 transition-colors scale-95 duration-150 rounded-sm">Go</button>
+<button class="px-3 h-full flex items-center font-label-mono text-label-mono text-on-surface-variant hover:bg-white/10 transition-colors scale-95 duration-150 rounded-sm">Window</button>
+<button class="px-3 h-full flex items-center font-label-mono text-label-mono text-on-surface-variant hover:bg-white/10 transition-colors scale-95 duration-150 rounded-sm">Help</button>
+</div>
+</div>
+<!-- Trailing Actions / Right Side -->
+<div class="flex items-center h-full gap-2 text-on-surface-variant">
+<button class="h-full px-2 flex items-center hover:bg-white/10 transition-colors rounded-sm group">
+<span class="material-symbols-outlined text-[16px] group-hover:text-secondary transition-colors">wifi</span>
+</button>
+<button class="h-full px-2 flex items-center hover:bg-white/10 transition-colors rounded-sm group">
+<span class="material-symbols-outlined text-[16px] group-hover:text-secondary transition-colors">battery_full</span>
+</button>
+<button class="h-full px-2 flex items-center hover:bg-white/10 transition-colors rounded-sm group gap-1">
+<span class="font-label-mono text-[11px]">Tue 10:45 AM</span>
+</button>
+<button class="h-full px-2 flex items-center hover:bg-white/10 transition-colors rounded-sm group ml-2">
+<span class="material-symbols-outlined text-[16px] group-hover:text-secondary transition-colors">search</span>
+</button>
+</div>
+</nav>
+<!-- BottomNavBar Component (Shared / The Dock) -->
+<nav class="fixed bottom-4 left-1/2 -translate-x-1/2 z-[100] flex gap-4 items-center bg-surface-container/50 backdrop-blur-2xl rounded-full px-6 py-3 border border-white/10 shadow-[0_0_20px_rgba(76,215,246,0.1)]">
+<!-- Dock Items -->
+<!-- Finder (Inactive) -->
+<button class="relative flex flex-col items-center justify-center w-12 h-12 rounded-xl text-on-surface-variant opacity-80 hover:scale-125 transition-transform duration-300 ease-out hover:opacity-100 group">
+<span class="material-symbols-outlined text-3xl group-hover:text-white transition-colors" data-weight="fill" style="font-variation-settings: 'FILL' 1;">grid_view</span>
+<!-- Label tooltip (CSS only) -->
+<span class="absolute -top-8 px-2 py-1 bg-surface-container-high/90 backdrop-blur-md rounded border border-white/10 font-label-mono text-label-mono text-white opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap">Finder</span>
+</button>
+<!-- Terminal (Active) -->
+<button class="relative flex flex-col items-center justify-center w-12 h-12 rounded-xl bg-secondary/20 text-secondary border-b-2 border-secondary shadow-[0_4px_12px_rgba(76,215,246,0.4)] hover:scale-125 transition-transform duration-300 ease-out group">
+<span class="material-symbols-outlined text-3xl drop-shadow-md" data-weight="fill" style="font-variation-settings: 'FILL' 1;">terminal</span>
+<!-- Glowing Dot -->
+<div class="absolute -bottom-2 w-1 h-1 rounded-full bg-secondary-fixed-dim shadow-[0_0_8px_rgba(76,215,246,1)]"></div>
+<!-- Label tooltip -->
+<span class="absolute -top-8 px-2 py-1 bg-surface-container-high/90 backdrop-blur-md rounded border border-white/10 font-label-mono text-label-mono text-white opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap">Terminal</span>
+</button>
+<!-- Browser (Inactive) -->
+<button class="relative flex flex-col items-center justify-center w-12 h-12 rounded-xl text-on-surface-variant opacity-80 hover:scale-125 transition-transform duration-300 ease-out hover:opacity-100 group">
+<span class="material-symbols-outlined text-3xl group-hover:text-primary transition-colors" data-weight="fill" style="font-variation-settings: 'FILL' 1;">language</span>
+<span class="absolute -top-8 px-2 py-1 bg-surface-container-high/90 backdrop-blur-md rounded border border-white/10 font-label-mono text-label-mono text-white opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap">Browser</span>
+</button>
+<!-- Settings (Inactive) -->
+<button class="relative flex flex-col items-center justify-center w-12 h-12 rounded-xl text-on-surface-variant opacity-80 hover:scale-125 transition-transform duration-300 ease-out hover:opacity-100 group">
+<span class="material-symbols-outlined text-3xl group-hover:text-tertiary transition-colors" data-weight="fill" style="font-variation-settings: 'FILL' 1;">settings</span>
+<span class="absolute -top-8 px-2 py-1 bg-surface-container-high/90 backdrop-blur-md rounded border border-white/10 font-label-mono text-label-mono text-white opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap">Settings</span>
+</button>
+<!-- Trash (Inactive) -->
+<button class="relative flex flex-col items-center justify-center w-12 h-12 rounded-xl text-on-surface-variant opacity-80 hover:scale-125 transition-transform duration-300 ease-out hover:opacity-100 group ml-4 pl-4 border-l border-white/10">
+<span class="material-symbols-outlined text-3xl group-hover:text-error transition-colors" data-weight="fill" style="font-variation-settings: 'FILL' 1;">delete</span>
+<span class="absolute -top-8 px-2 py-1 bg-surface-container-high/90 backdrop-blur-md rounded border border-white/10 font-label-mono text-label-mono text-white opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap">Trash</span>
+</button>
+</nav>
+<!-- Optional JS for basic interactions -->
+<script>
+        // Make window slightly draggable (visual only for effect)
+        const windowEl = document.querySelector('.window-shadow');
+        let isDragging = false;
+        
+        windowEl.addEventListener('mousedown', (e) => {
+            if(e.target.closest('.h-10')) {
+                isDragging = true;
+                windowEl.style.transition = 'none';
+            }
+        });
+        
+        document.addEventListener('mouseup', () => {
+            isDragging = false;
+            windowEl.style.transition = 'transform 0.1s ease-out';
+        });
+        
+        document.addEventListener('mousemove', (e) => {
+            if(isDragging) {
+                // Simplified drag effect logic
+                const rect = windowEl.getBoundingClientRect();
+                windowEl.style.transform = `translate(${e.movementX}px, ${e.movementY}px)`;
+            }
+        });
+    </script>
+</body></html>
